@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard - Analytics</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Overlay for mobile sidebar -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="logo"></div>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i> Home</a>
+                <a href="forecast.html" class="nav-item"><i class="fa-solid fa-compass"></i> Forecast</a>
+                <a href="locations.html" class="nav-item"><i class="fa-solid fa-location-dot"></i> Locations</a>
+                <a href="analytics.html" class="nav-item active"><i class="fa-solid fa-chart-pie"></i> Analytics</a>
+                <a href="calendar.html" class="nav-item"><i class="fa-regular fa-calendar"></i> Calendar</a>
+                <a href="settings.html" class="nav-item"><i class="fa-solid fa-gear"></i> Settings</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <div class="mobile-menu-btn" id="menuBtn">
+                        <i class="fa-solid fa-bars"></i>
+                    </div>
+                    <div class="search-bar">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" placeholder="Search here...">
+                    </div>
+                </div>
+                <div class="user-profile">
+                    <i class="fa-regular fa-bell"></i>
+                    <i class="fa-regular fa-user"></i>
+                    <img src="https://ui-avatars.com/api/?name=User&background=random" alt="Profile" class="avatar">
+                </div>
+            </header>
+
+            <!-- Dashboard Grid -->
+            <div class="dashboard-grid">
+                
+                <!-- Left Column -->
+                <div class="left-col">
+                    <div class="location-title">
+                        <p class="subtitle">Current Location</p>
+                        <h2>Los Angeles, CA, USA</h2>
+                    </div>
+
+                    <div class="hero-section">
+                        <div class="weather-card">
+                            <div class="weather-info">
+                                <div class="temp">
+                                    <i class="fa-solid fa-cloud-sun"></i> 12<span>°C</span>
+                                </div>
+                                <div class="date-time">
+                                    <p>Monday, 07:43 AM</p>
+                                    <p><i class="fa-solid fa-cloud"></i> Partly Cloudy</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="add-city-card">
+                            <i class="fa-solid fa-plus"></i>
+                            <p>Add City</p>
+                        </div>
+                    </div>
+
+                    <div class="highlights-section">
+                        <h3>Today's Highlights</h3>
+                        <div class="highlights-grid">
+                            <div class="h-card">
+                                <p class="h-title">Precipitation</p>
+                                <p class="h-value">2%</p>
+                            </div>
+                            <div class="h-card">
+                                <p class="h-title">Humidity</p>
+                                <p class="h-value">87%</p>
+                            </div>
+                            <div class="h-card">
+                                <p class="h-title">Wind</p>
+                                <p class="h-value">0 km/h</p>
+                            </div>
+                            <div class="h-card">
+                                <p class="h-title">Sunrise & Sunset</p>
+                                <p class="h-value sunrise"><i class="fa-solid fa-sun"></i> 6:18 am</p>
+                                <p class="h-value sunset"><i class="fa-solid fa-moon"></i> 7:27 pm</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Line Chart -->
+                        <div class="chart-container">
+                            <div class="chart-tabs">
+                                <span class="active">Today</span>
+                                <span>Week</span>
+                            </div>
+                            <!-- Added wrapper for chart responsiveness -->
+                            <div class="canvas-wrapper" style="position: relative; height:200px; width:100%">
+                                <canvas id="tempChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="right-col">
+                    <!-- Chance of Rain -->
+                    <div class="rain-chance-card">
+                        <div class="card-header">
+                            <h3>Chance of Rain</h3>
+                            <i class="fa-solid fa-sliders"></i>
+                        </div>
+                        <div class="rain-list">
+                            <div class="rain-item"><span>07 am</span><div class="bar-bg"><div class="bar-fill" style="width: 20%;"></div></div></div>
+                            <div class="rain-item"><span>09 am</span><div class="bar-bg"><div class="bar-fill" style="width: 60%;"></div></div></div>
+                            <div class="rain-item"><span>01 pm</span><div class="bar-bg"><div class="bar-fill" style="width: 40%;"></div></div></div>
+                            <div class="rain-item"><span>03 pm</span><div class="bar-bg"><div class="bar-fill dark" style="width: 85%;"></div></div></div>
+                            <div class="rain-item"><span>06 pm</span><div class="bar-bg"><div class="bar-fill" style="width: 50%;"></div></div></div>
+                            <div class="rain-item"><span>09 pm</span><div class="bar-bg"><div class="bar-fill" style="width: 15%;"></div></div></div>
+                            <div class="rain-item"><span>12 am</span><div class="bar-bg"><div class="bar-fill" style="width: 5%;"></div></div></div>
+                        </div>
+                        <div class="rain-legend">
+                            <span>Sunny</span>
+                            <span>Rainy</span>
+                            <span>Heavy Rain</span>
+                        </div>
+                    </div>
+
+                    <!-- 3 Days Forecast -->
+                    <div class="forecast-section">
+                        <h3>3 Days Forecast</h3>
+                        <div class="f-card active">
+                            <div class="f-temp"><i class="fa-solid fa-arrow-up"></i> 26° <i class="fa-solid fa-arrow-down"></i> 11°</div>
+                            <div class="f-desc"><i class="fa-solid fa-cloud-sun"></i> Tuesday <br><span>Cloudy</span></div>
+                        </div>
+                        <div class="f-card">
+                            <div class="f-desc"><i class="fa-solid fa-cloud-rain"></i> Wednesday <br><span>Rainy</span></div>
+                            <div class="f-temp active-sub"><i class="fa-solid fa-arrow-up"></i> 26° <i class="fa-solid fa-arrow-down"></i> 11°</div>
+                        </div>
+                        <div class="f-card active">
+                            <div class="f-temp"><i class="fa-solid fa-arrow-up"></i> 26° <i class="fa-solid fa-arrow-down"></i> 11°</div>
+                            <div class="f-desc"><i class="fa-solid fa-cloud-meatball"></i> Thursday <br><span>Snowfall</span></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- External JS -->
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard - Home</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Overlay for mobile sidebar -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="logo"></div>
+            <nav class="nav-menu">
+                <!-- Class "active" dipindah ke Home -->
+                <a href="#" class="nav-item active"><i class="fa-solid fa-house"></i> Home</a>
+                <a href="forecast.html" class="nav-item"><i class="fa-solid fa-compass"></i> Forecast</a>
+                <a href="locations.html" class="nav-item"><i class="fa-solid fa-location-dot"></i> Locations</a>
+                <a href="analytics.html" class="nav-item"><i class="fa-solid fa-chart-pie"></i> Analytics</a>
+                <a href="calendar.html" class="nav-item"><i class="fa-regular fa-calendar"></i> Calendar</a>
+                <a href="settings.html" class="nav-item"><i class="fa-solid fa-gear"></i> Settings</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header (Sama seperti Analytics) -->
+            <header class="header">
+                <div class="header-left">
+                    <div class="mobile-menu-btn" id="menuBtn">
+                        <i class="fa-solid fa-bars"></i>
+                    </div>
+                    <div class="search-bar">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" placeholder="Search city...">
+                    </div>
+                </div>
+                <div class="user-profile">
+                    <i class="fa-regular fa-bell"></i>
+                    <i class="fa-regular fa-user"></i>
+                    <img src="https://ui-avatars.com/api/?name=User&background=random" alt="Profile" class="avatar">
+                </div>
+            </header>
+
+            <!-- Home Content -->
+            <div class="home-wrapper">
+                
+                <!-- Welcome Banner -->
+                <div class="welcome-banner">
+                    <div class="banner-text">
+                        <h2>Good Morning, Yudha!</h2>
+                        <p>Explore the global weather today and plan your activities.</p>
+                    </div>
+                    <div class="banner-icon">
+                        <i class="fa-solid fa-sun" style="color: #fde047; font-size: 60px;"></i>
+                    </div>
+                </div>
+
+                <!-- Favorite Locations Section -->
+                <div class="section-header">
+                    <h3>Favorite Locations</h3>
+                    <a href="#" class="view-all">View All</a>
+                </div>
+                
+                <div class="cities-grid">
+                    <!-- City Card 1 -->
+                    <div class="city-card">
+                        <div class="city-info">
+                            <h4>Jakarta, ID</h4>
+                            <p>Partly Cloudy</p>
+                        </div>
+                        <div class="city-temp">
+                            <h2>32°</h2>
+                            <i class="fa-solid fa-cloud-sun"></i>
+                        </div>
+                    </div>
+
+                    <!-- City Card 2 -->
+                    <div class="city-card">
+                        <div class="city-info">
+                            <h4>Tokyo, JP</h4>
+                            <p>Clear Sky</p>
+                        </div>
+                        <div class="city-temp">
+                            <h2>18°</h2>
+                            <i class="fa-solid fa-sun"></i>
+                        </div>
+                    </div>
+
+                    <!-- City Card 3 -->
+                    <div class="city-card">
+                        <div class="city-info">
+                            <h4>London, UK</h4>
+                            <p>Rainy</p>
+                        </div>
+                        <div class="city-temp">
+                            <h2>11°</h2>
+                            <i class="fa-solid fa-cloud-rain"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Widgets Section -->
+                <div class="section-header" style="margin-top: 30px;">
+                    <h3>Quick Overview</h3>
+                </div>
+                <div class="highlights-grid">
+                    <div class="h-card">
+                        <p class="h-title">Air Quality (AQI)</p>
+                        <p class="h-value" style="color: #22c55e;">42 - Good</p>
+                    </div>
+                    <div class="h-card">
+                        <p class="h-title">UV Index</p>
+                        <p class="h-value">6 - High</p>
+                    </div>
+                    <div class="h-card">
+                        <p class="h-title">Visibility</p>
+                        <p class="h-value">10 km</p>
+                    </div>
+                    <div class="h-card">
+                        <p class="h-title">Moon Phase</p>
+                        <p class="h-value"><i class="fa-solid fa-moon"></i> Waning Crescent</p>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- External JS -->
+    <script src="script.js"></script>
+</body>
+</html>

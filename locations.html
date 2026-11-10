@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard - Locations</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Overlay for mobile sidebar -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="logo"></div>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i> Home</a>
+                <a href="forecast.html" class="nav-item"><i class="fa-solid fa-compass"></i> Forecast</a>
+                <a href="locations.html" class="nav-item active"><i class="fa-solid fa-location-dot"></i> Locations</a>
+                <a href="analytics.html" class="nav-item"><i class="fa-solid fa-chart-pie"></i> Analytics</a>
+                <a href="calendar.html" class="nav-item"><i class="fa-regular fa-calendar"></i> Calendar</a>
+                <a href="settings.html" class="nav-item"><i class="fa-solid fa-gear"></i> Settings</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <div class="mobile-menu-btn" id="menuBtn">
+                        <i class="fa-solid fa-bars"></i>
+                    </div>
+                    <div class="search-bar">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" placeholder="Search new location...">
+                    </div>
+                </div>
+                <div class="user-profile">
+                    <i class="fa-regular fa-bell"></i>
+                    <i class="fa-regular fa-user"></i>
+                    <img src="https://ui-avatars.com/api/?name=User&background=random" alt="Profile" class="avatar">
+                </div>
+            </header>
+
+            <!-- Locations Content -->
+            <div class="locations-wrapper">
+                
+                <div class="loc-header">
+                    <div class="location-title">
+                        <p class="subtitle">Manage</p>
+                        <h2>Saved Locations</h2>
+                    </div>
+                    <button class="add-loc-btn"><i class="fa-solid fa-plus"></i> Add Location</button>
+                </div>
+
+                <div class="locations-grid">
+                    
+                    <!-- Location Card: Current (Los Angeles) -->
+                    <div class="loc-card current-loc">
+                        <div class="loc-bg" style="background-image: url('https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=800&q=80');"></div>
+                        <div class="loc-content">
+                            <div class="loc-top">
+                                <div>
+                                    <h4>Los Angeles, USA</h4>
+                                    <p><i class="fa-solid fa-location-crosshairs"></i> Current Location</p>
+                                </div>
+                                <div class="loc-temp">12°</div>
+                            </div>
+                            <div class="loc-bottom">
+                                <p class="loc-desc"><i class="fa-solid fa-cloud"></i> Partly Cloudy</p>
+                                <p class="loc-hl">H: 26° &nbsp; L: 11°</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Location Card: Tokyo -->
+                    <div class="loc-card">
+                        <div class="loc-bg" style="background-image: url('https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=800&q=80');"></div>
+                        <div class="loc-content">
+                            <div class="loc-top">
+                                <div>
+                                    <h4>Tokyo, Japan</h4>
+                                    <p>11:43 PM</p>
+                                </div>
+                                <div class="loc-temp">18°</div>
+                            </div>
+                            <div class="loc-bottom">
+                                <p class="loc-desc"><i class="fa-solid fa-moon"></i> Clear Sky</p>
+                                <p class="loc-hl">H: 22° &nbsp; L: 15°</p>
+                            </div>
+                        </div>
+                        <button class="delete-loc"><i class="fa-regular fa-trash-can"></i></button>
+                    </div>
+
+                    <!-- Location Card: London -->
+                    <div class="loc-card">
+                        <div class="loc-bg" style="background-image: url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=800&q=80');"></div>
+                        <div class="loc-content">
+                            <div class="loc-top">
+                                <div>
+                                    <h4>London, UK</h4>
+                                    <p>02:43 PM</p>
+                                </div>
+                                <div class="loc-temp">11°</div>
+                            </div>
+                            <div class="loc-bottom">
+                                <p class="loc-desc"><i class="fa-solid fa-cloud-rain"></i> Light Rain</p>
+                                <p class="loc-hl">H: 14° &nbsp; L: 8°</p>
+                            </div>
+                        </div>
+                        <button class="delete-loc"><i class="fa-regular fa-trash-can"></i></button>
+                    </div>
+
+                    <!-- Location Card: Jakarta -->
+                    <div class="loc-card">
+                        <div class="loc-bg" style="background-image: url('https://images.unsplash.com/photo-1555899434-94d1368aa7af?auto=format&fit=crop&w=800&q=80');"></div>
+                        <div class="loc-content">
+                            <div class="loc-top">
+                                <div>
+                                    <h4>Jakarta, ID</h4>
+                                    <p>09:43 PM</p>
+                                </div>
+                                <div class="loc-temp">28°</div>
+                            </div>
+                            <div class="loc-bottom">
+                                <p class="loc-desc"><i class="fa-solid fa-cloud"></i> Overcast</p>
+                                <p class="loc-hl">H: 33° &nbsp; L: 26°</p>
+                            </div>
+                        </div>
+                        <button class="delete-loc"><i class="fa-regular fa-trash-can"></i></button>
+                    </div>
+
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- External JS -->
+    <script src="script.js"></script>
+</body>
+</html>

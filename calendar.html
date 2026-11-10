@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard - Calendar</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Overlay for mobile sidebar -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="logo"></div>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i> Home</a>
+                <a href="forecast.html" class="nav-item"><i class="fa-solid fa-compass"></i> Forecast</a>
+                <a href="locations.html" class="nav-item"><i class="fa-solid fa-location-dot"></i> Locations</a>
+                <a href="analytics.html" class="nav-item"><i class="fa-solid fa-chart-pie"></i> Analytics</a>
+                <a href="calendar.html" class="nav-item active"><i class="fa-regular fa-calendar"></i> Calendar</a>
+                <a href="settings.html" class="nav-item"><i class="fa-solid fa-gear"></i> Settings</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <div class="mobile-menu-btn" id="menuBtn">
+                        <i class="fa-solid fa-bars"></i>
+                    </div>
+                    <div class="search-bar">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" placeholder="Search events...">
+                    </div>
+                </div>
+                <div class="user-profile">
+                    <i class="fa-regular fa-bell"></i>
+                    <i class="fa-regular fa-user"></i>
+                    <img src="https://ui-avatars.com/api/?name=User&background=random" alt="Profile" class="avatar">
+                </div>
+            </header>
+
+            <!-- Calendar Content -->
+            <div class="calendar-wrapper">
+                
+                <!-- Left: Calendar Grid -->
+                <div class="calendar-main">
+                    <div class="cal-header">
+                        <button class="cal-nav-btn"><i class="fa-solid fa-chevron-left"></i></button>
+                        <h2>November 2026</h2>
+                        <button class="cal-nav-btn"><i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+
+                    <div class="cal-grid">
+                        <!-- Weekdays -->
+                        <div class="cal-weekday">Sun</div>
+                        <div class="cal-weekday">Mon</div>
+                        <div class="cal-weekday">Tue</div>
+                        <div class="cal-weekday">Wed</div>
+                        <div class="cal-weekday">Thu</div>
+                        <div class="cal-weekday">Fri</div>
+                        <div class="cal-weekday">Sat</div>
+
+                        <!-- Days (Example for Nov 2026 where 1st is Sunday) -->
+                        <div class="cal-day">1</div>
+                        <div class="cal-day">2</div>
+                        <div class="cal-day has-event">
+                            3
+                            <div class="event-dot"></div>
+                        </div>
+                        <div class="cal-day">4</div>
+                        <div class="cal-day">5</div>
+                        <div class="cal-day">6</div>
+                        <div class="cal-day">7</div>
+
+                        <div class="cal-day current-day">8</div>
+                        <div class="cal-day">9</div>
+                        <div class="cal-day">10</div>
+                        <div class="cal-day">11</div>
+                        <div class="cal-day has-event">
+                            12
+                            <div class="event-dot"></div>
+                        </div>
+                        <div class="cal-day">13</div>
+                        <div class="cal-day">14</div>
+
+                        <div class="cal-day">15</div>
+                        <div class="cal-day">16</div>
+                        <div class="cal-day">17</div>
+                        <div class="cal-day">18</div>
+                        <div class="cal-day">19</div>
+                        <div class="cal-day has-event">
+                            20
+                            <div class="event-dot"></div>
+                        </div>
+                        <div class="cal-day">21</div>
+
+                        <div class="cal-day">22</div>
+                        <div class="cal-day">23</div>
+                        <div class="cal-day">24</div>
+                        <div class="cal-day">25</div>
+                        <div class="cal-day">26</div>
+                        <div class="cal-day">27</div>
+                        <div class="cal-day">28</div>
+
+                        <div class="cal-day">29</div>
+                        <div class="cal-day">30</div>
+                        <div class="cal-day prev-month">1</div>
+                        <div class="cal-day prev-month">2</div>
+                        <div class="cal-day prev-month">3</div>
+                        <div class="cal-day prev-month">4</div>
+                        <div class="cal-day prev-month">5</div>
+                    </div>
+                </div>
+
+                <!-- Right: Upcoming Events -->
+                <div class="calendar-sidebar">
+                    <div class="section-header" style="margin-top: 0;">
+                        <h3>Upcoming Events</h3>
+                        <button class="add-event-btn"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+
+                    <div class="events-list">
+                        
+                        <!-- Event 1 -->
+                        <div class="event-card">
+                            <div class="event-date">
+                                <span>Nov</span>
+                                <h4>03</h4>
+                            </div>
+                            <div class="event-details">
+                                <h4>Project Meeting</h4>
+                                <p><i class="fa-regular fa-clock"></i> 10:00 AM</p>
+                            </div>
+                            <div class="event-weather">
+                                <i class="fa-solid fa-cloud-sun"></i>
+                                <span>24°</span>
+                            </div>
+                        </div>
+
+                        <!-- Event 2 -->
+                        <div class="event-card active-event">
+                            <div class="event-date">
+                                <span>Nov</span>
+                                <h4>12</h4>
+                            </div>
+                            <div class="event-details">
+                                <h4>Outdoor Picnic</h4>
+                                <p><i class="fa-regular fa-clock"></i> 01:00 PM</p>
+                            </div>
+                            <div class="event-weather">
+                                <i class="fa-solid fa-sun" style="color: #fde047;"></i>
+                                <span>28°</span>
+                            </div>
+                        </div>
+
+                        <!-- Event 3 -->
+                        <div class="event-card">
+                            <div class="event-date">
+                                <span>Nov</span>
+                                <h4>20</h4>
+                            </div>
+                            <div class="event-details">
+                                <h4>Flight to Tokyo</h4>
+                                <p><i class="fa-regular fa-clock"></i> 08:30 PM</p>
+                            </div>
+                            <div class="event-weather">
+                                <i class="fa-solid fa-cloud-rain" style="color: #93c5fd;"></i>
+                                <span>16°</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- External JS -->
+    <script src="script.js"></script>
+</body>
+</html>

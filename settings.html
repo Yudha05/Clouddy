@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard - Settings</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Overlay for mobile sidebar -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="logo"></div>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i> Home</a>
+                <a href="forecast.html" class="nav-item"><i class="fa-solid fa-compass"></i> Forecast</a>
+                <a href="locations.html" class="nav-item"><i class="fa-solid fa-location-dot"></i> Locations</a>
+                <a href="analytics.html" class="nav-item"><i class="fa-solid fa-chart-pie"></i> Analytics</a>
+                <a href="calendar.html" class="nav-item"><i class="fa-regular fa-calendar"></i> Calendar</a>
+                <a href="settings.html" class="nav-item active"><i class="fa-solid fa-gear"></i> Settings</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <div class="mobile-menu-btn" id="menuBtn">
+                        <i class="fa-solid fa-bars"></i>
+                    </div>
+                    <div class="search-bar">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" placeholder="Search settings...">
+                    </div>
+                </div>
+                <div class="user-profile">
+                    <i class="fa-regular fa-bell"></i>
+                    <i class="fa-regular fa-user"></i>
+                    <img src="https://ui-avatars.com/api/?name=User&background=random" alt="Profile" class="avatar">
+                </div>
+            </header>
+
+            <!-- Settings Content -->
+            <div class="settings-wrapper">
+                
+                <div class="location-title" style="margin-bottom: 25px;">
+                    <p class="subtitle">Manage your account</p>
+                    <h2>Settings</h2>
+                </div>
+
+                <div class="settings-grid">
+                    
+                    <!-- Left Column -->
+                    <div class="settings-col">
+                        
+                        <!-- Profile Card -->
+                        <div class="settings-card">
+                            <h3><i class="fa-regular fa-user"></i> Edit Profile</h3>
+                            
+                            <div class="profile-edit-header">
+                                <img src="https://ui-avatars.com/api/?name=User&background=9b99f3&color=fff" alt="Profile" class="edit-avatar">
+                                <button class="btn-outline">Change Photo</button>
+                            </div>
+
+                            <form class="settings-form">
+                                <div class="form-group">
+                                    <label>Full Name</label>
+                                    <input type="text" value="Yudha Alif" placeholder="Enter your name">
+                                </div>
+                                <div class="form-group">
+                                    <label>Email Address</label>
+                                    <input type="email" value="yudha@example.com" placeholder="Enter your email">
+                                </div>
+                                <div class="form-group">
+                                    <label>Location</label>
+                                    <input type="text" value="Jakarta, Indonesia" placeholder="Your default location">
+                                </div>
+                            </form>
+                        </div>
+
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="settings-col">
+                        
+                        <!-- Preferences Card -->
+                        <div class="settings-card">
+                            <h3><i class="fa-solid fa-sliders"></i> App Preferences</h3>
+                            
+                            <div class="pref-item">
+                                <div>
+                                    <h4>Dark Mode</h4>
+                                    <p>Toggle light or dark theme</p>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="themeToggle">
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+
+                            <div class="pref-item">
+                                <div>
+                                    <h4>Temperature Unit</h4>
+                                    <p>Select Celsius or Fahrenheit</p>
+                                </div>
+                                <div class="radio-group">
+                                    <input type="radio" id="celsius" name="temp" checked>
+                                    <label for="celsius">°C</label>
+                                    <input type="radio" id="fahrenheit" name="temp">
+                                    <label for="fahrenheit">°F</label>
+                                </div>
+                            </div>
+
+                            <div class="pref-item">
+                                <div>
+                                    <h4>Time Format</h4>
+                                    <p>12-hour or 24-hour clock</p>
+                                </div>
+                                <div class="radio-group">
+                                    <input type="radio" id="time12" name="time" checked>
+                                    <label for="time12">12h</label>
+                                    <input type="radio" id="time24" name="time">
+                                    <label for="time24">24h</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Notifications Card -->
+                        <div class="settings-card">
+                            <h3><i class="fa-regular fa-bell"></i> Notifications</h3>
+                            
+                            <div class="toggle-item">
+                                <div>
+                                    <h4>Daily Weather Summary</h4>
+                                    <p>Get a morning notification</p>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+
+                            <div class="toggle-item">
+                                <div>
+                                    <h4>Severe Weather Alerts</h4>
+                                    <p>Important alerts for your location</p>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="toggle-item">
+                                <div>
+                                    <h4>Rain Predictions</h4>
+                                    <p>Notify me before it rains</p>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox">
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="settings-actions">
+                            <button class="btn-primary">Save Changes</button>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- External JS -->
+    <script src="script.js"></script>
+</body>
+</html>

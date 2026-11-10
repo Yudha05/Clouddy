@@ -1,0 +1,1462 @@
+:root {
+    --sidebar-width: 250px;
+    --sidebar-bg: #1e1b4b;
+    --card-bg: #ffffff;
+    --text-main: #333333;
+    --text-muted: #888888;
+    --accent-purple: #9b99f3;
+    --accent-dark: #1e1b4b;
+    --bg-light: #f4f6f8;
+    --element-bg: #f1f5f9;
+    --border-color: #e2e8f0;
+    --sidebar-width: 250px;
+    --header-height: 80px; /* Menentukan tinggi header yang tetap */
+}
+
+[data-theme="dark"] {
+    --sidebar-bg: #111029;
+    --card-bg: #1a1841; /* Warna kartu yang lebih gelap untuk kontras */
+    --text-main: #ffffff;
+    --text-muted: #a0a0b5;
+    --accent-purple: #7a77d1;
+    --accent-dark: #ffffff;
+    --bg-light: #0a0916; /* Latar belakang utama yang lebih gelap */
+    --element-bg: #221f52; /* Warna elemen form/input */
+    --border-color: #3b367c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h2, h3, h4, p {
+    color: var(--text-main);
+}
+
+
+.dashboard-container {
+    display: flex;
+    width: 100%;
+}
+
+/* Sidebar - Fixed Position */
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--sidebar-bg);
+    padding: 40px 0;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    position: fixed; /* Sidebar tetap */
+    top: 0;
+    left: 0;
+    z-index: 100;
+    overflow-y: auto; /* Memungkinkan sidebar discroll jika isinya melebihi tinggi layar */
+}
+
+/* Custom Scrollbar untuk Sidebar (Opsional agar lebih rapi) */
+.sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+.sidebar::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+}
+
+.nav-menu {
+    margin-top: 50px;
+    display: flex;
+    flex-direction: column;
+}
+
+.nav-item {
+    color: #a5a6f6;
+    text-decoration: none;
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: 0.3s;
+    font-size: 14px;
+}
+
+.nav-item:hover, .nav-item.active {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+    border-left: 4px solid #a5a6f6;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    margin-left: var(--sidebar-width);
+    padding: 30px 40px;
+    padding-top: calc(var(--header-height) + 30px);
+    width: calc(100% - var(--sidebar-width));
+    
+    /* KUNCI PERBAIKAN: Mencegah konten tertahan melebar */
+    min-width: 0; 
+    
+    /* Transisi agar mulus saat pindah mode desktop ke mobile */
+    transition: margin-left 0.3s ease, width 0.3s ease; 
+}
+
+/* Header - Fixed & Animated on Scroll */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: var(--sidebar-width); /* Kunci perbaikannya di sini */
+    width: calc(100% - var(--sidebar-width)); /* Menyesuaikan lebar sisa layar */
+    height: var(--header-height);
+    background-color: var(--bg-light);
+    padding: 0 40px;
+    z-index: 90;
+    transition: transform 0.3s ease-in-out, background-color 0.3s ease, left 0.3s ease, width 0.3s ease;
+}
+
+/* Class untuk menyembunyikan header saat scroll ke bawah */
+.header.hide-on-scroll {
+    transform: translateY(-100%);
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex: 1;
+}
+
+.mobile-menu-btn {
+    display: none;
+    font-size: 24px;
+    color: var(--text-main);
+    cursor: pointer;
+}
+
+.search-bar {
+    background: var(--card-bg);
+    padding: 10px 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+}
+
+.search-bar input {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+    color: var(--text-main);
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 18px;
+    color: var(--text-main);
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    min-width: 0; /* Tambahkan ini */
+}
+
+.left-col, .right-col {
+    min-width: 0; /* Tambahkan ini agar child grid bisa menyusut */
+}
+
+/* Left Column Elements */
+.location-title h2 {
+    font-size: 24px;
+    color: var(--text-main);
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.hero-section {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.weather-card {
+    flex: 2;
+    background: url('https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=800&q=80') center/cover;
+    border-radius: 25px;
+    padding: 20px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    height: 220px;
+}
+
+.weather-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.6));
+}
+
+.weather-info {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+}
+
+.weather-info .temp {
+    font-size: 40px;
+    font-weight: 600;
+}
+
+.weather-info .temp span {
+    font-size: 20px;
+    vertical-align: super;
+}
+
+.date-time {
+    text-align: right;
+    font-size: 14px;
+}
+
+.add-city-card {
+    flex: 1;
+    background: var(--card-bg);
+    border-radius: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: var(--accent-purple);
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+    min-height: 220px;
+}
+
+/* Highlights */
+.highlights-section {
+    margin-top: 30px;
+}
+
+.highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.h-card {
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+}
+
+.h-title {
+    color: var(--text-muted);
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.h-value {
+    font-weight: 600;
+    font-size: 16px;
+}
+.sunrise { color: #f59e0b; font-size: 13px;}
+.sunset { color: #8b5cf6; font-size: 13px; margin-top: 5px;}
+
+.chart-container {
+    background:var(--card-bg);
+    padding: 20px;
+    border-radius: 20px;
+    margin-top: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+}
+
+.chart-tabs {
+    margin-bottom: 15px;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+.chart-tabs .active {
+    color: var(--text-main);
+    font-weight: 600;
+    margin-right: 15px;
+}
+
+/* Right Column Elements */
+.rain-chance-card {
+    background: var(--card-bg);
+    padding: 25px;
+    border-radius: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.rain-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.rain-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.bar-bg {
+    flex: 1;
+    background: #f0f0f0;
+    height: 6px;
+    border-radius: 10px;
+}
+
+.bar-fill {
+    background: var(--accent-purple);
+    height: 100%;
+    border-radius: 10px;
+}
+
+.bar-fill.dark {
+    background: var(--accent-dark);
+}
+
+.rain-legend {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* Forecast */
+.forecast-section {
+    margin-top: 30px;
+}
+
+.f-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-radius: 15px;
+    margin-top: 15px;
+    font-size: 14px;
+    background: var(--card-bg);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+}
+
+.f-card.active {
+    background: var(--accent-purple);
+    color: white;
+}
+
+.f-desc span {
+    font-size: 11px;
+    opacity: 0.8;
+}
+
+.active-sub {
+    background: var(--accent-purple);
+    color: white;
+    padding: 10px 15px;
+    border-radius: 10px;
+}
+
+/* Overlay */
+.sidebar-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 95; /* Di atas main content, di bawah sidebar (z-index 100) */
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+/* =========================================
+   HOME PAGE STYLES
+   ========================================= */
+.home-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.welcome-banner {
+    background: linear-gradient(135deg, var(--card-bg), var(--accent-purple));
+    border-radius: 25px;
+    padding: 30px 40px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.banner-text h2 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.banner-text p {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.section-header h3 {
+    font-size: 18px;
+    color: var(--text-main);
+}
+
+.view-all {
+    font-size: 13px;
+    color: var(--accent-purple);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* Grid untuk Kota Favorit dengan Auto-Fit (Otomatis Responsif) */
+.cities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.city-card, .h-card {
+    background-color: var(--card-bg);
+    color: var(--text-main);
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s;
+}
+
+.city-card {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+    transition: transform 0.3s;
+    cursor: pointer;
+}
+
+.city-card:hover {
+    transform: translateY(-5px);
+}
+
+.city-info h4 {
+    font-size: 18px;
+    color: var(--text-main);
+}
+
+.city-info p {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 5px;
+}
+
+.city-temp {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.city-temp h2 {
+    font-size: 24px;
+    color: var(--sidebar-bg);
+}
+
+.city-temp i {
+    font-size: 20px;
+    color: var(--accent-purple);
+}
+
+/* =========================================
+   FORECAST PAGE STYLES
+   ========================================= */
+.forecast-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Hourly Forecast (Horizontal Scroll) */
+.hourly-forecast {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding-bottom: 15px; /* Memberi ruang untuk scrollbar */
+    scrollbar-width: thin; /* Untuk Firefox */
+}
+
+/* Custom Scrollbar untuk Webkit (Chrome/Safari) */
+.hourly-forecast::-webkit-scrollbar {
+    height: 6px;
+}
+.hourly-forecast::-webkit-scrollbar-thumb {
+    background-color: #d1d5db;
+    border-radius: 10px;
+}
+
+.hourly-card {
+    background: var(--card-bg);
+    min-width: 100px;
+    padding: 20px 15px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+    transition: transform 0.2s;
+    cursor: pointer;
+}
+
+.hourly-card:hover {
+    transform: translateY(-5px);
+}
+
+.hourly-card.active {
+    background: var(--accent-purple);
+    color: white;
+}
+
+.hourly-card .h-time {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+.hourly-card.active .h-time {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.hourly-card i {
+    font-size: 24px;
+}
+
+.hourly-card .h-temp {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* 7-Day Forecast (List Vertikal) */
+.daily-forecast {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.daily-item {
+    background: var(--card-bg);
+    padding: 20px 25px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.daily-item:hover {
+    transform: translateX(10px);
+    background-color: #fdfdfd;
+}
+
+.daily-item .d-day {
+    flex: 1;
+    font-weight: 500;
+    color: var(--text-main);
+}
+
+.daily-item .d-desc {
+    flex: 2;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+.daily-item .d-desc i {
+    font-size: 18px;
+}
+
+.daily-item .d-temp {
+    flex: 1;
+    text-align: right;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--text-main);
+}
+
+/* =========================================
+   LOCATIONS PAGE STYLES
+   ========================================= */
+.locations-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.loc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.add-loc-btn {
+    background-color: var(--accent-purple);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 15px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 15px rgba(155, 153, 243, 0.4);
+}
+
+.add-loc-btn:hover {
+    background-color: var(--sidebar-bg);
+    transform: translateY(-3px);
+}
+
+/* Menggunakan auto-fit agar Grid responsif otomatis mengisi layar */
+.locations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    min-width: 0;
+}
+
+.loc-card {
+    position: relative;
+    height: 180px;
+    border-radius: 25px;
+    overflow: hidden;
+    color: white;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    transition: transform 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.loc-card:hover {
+    transform: translateY(-8px);
+}
+
+.loc-card.current-loc {
+    border: 2px solid var(--accent-purple);
+}
+
+/* Background Image dengan Gradient Overlay */
+.loc-bg {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-size: cover;
+    background-position: center;
+    z-index: 0;
+}
+
+.loc-bg::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.7) 100%);
+}
+
+.loc-content {
+    position: relative;
+    z-index: 1;
+    padding: 20px 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+}
+
+.loc-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.loc-top h4 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 3px;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+}
+
+.loc-top p {
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+.loc-temp {
+    font-size: 32px;
+    font-weight: 600;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+}
+
+.loc-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.loc-desc {
+    font-size: 14px;
+    font-weight: 500;
+}
+.loc-desc i {
+    margin-right: 5px;
+}
+
+.loc-hl {
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+/* Tombol Hapus Lokasi */
+.delete-loc {
+    position: absolute;
+    top: 15px;
+    right: -40px; /* Sembunyikan di luar card secara default */
+    z-index: 2;
+    background: rgba(255, 59, 48, 0.9);
+    color: white;
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: right 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.loc-card:hover .delete-loc {
+    right: 15px; /* Munculkan saat di-hover */
+}
+
+.delete-loc:hover {
+    background: #ff3b30;
+    transform: scale(1.1);
+}
+
+/* =========================================
+   CALENDAR PAGE STYLES
+   ========================================= */
+.calendar-wrapper {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+/* Left Side: Calendar */
+.calendar-main {
+    flex: 2;
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+    min-width: 0;
+}
+
+.cal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.cal-header h2 {
+    font-size: 22px;
+    color: var(--text-main);
+}
+
+.cal-nav-btn {
+    background: var(--bg-light);
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    color: var(--text-main);
+    font-size: 16px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.cal-nav-btn:hover {
+    background: var(--sidebar-bg);
+    color: white;
+}
+
+.cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    text-align: center;
+}
+
+.cal-weekday {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
+.cal-day {
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 15px;
+    color: var(--text-main);
+    font-weight: 500;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+    position: relative;
+}
+
+.cal-day:hover {
+    background-color: var(--bg-light);
+    transform: scale(1.05);
+}
+
+.cal-day.prev-month {
+    color: #ccc;
+}
+
+.cal-day.current-day {
+    background-color: var(--sidebar-bg);
+    color: white;
+    box-shadow: 0 4px 10px rgba(30, 27, 75, 0.3);
+}
+
+/* Event Dot Indicator on Calendar */
+.cal-day.has-event {
+    font-weight: 700;
+}
+.event-dot {
+    width: 6px;
+    height: 6px;
+    background-color: var(--accent-purple);
+    border-radius: 50%;
+    position: absolute;
+    bottom: 8px;
+}
+
+.current-day .event-dot {
+    background-color: white; /* Beda warna jika hari ini ada event */
+}
+
+/* Right Side: Events Sidebar */
+.calendar-sidebar {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+.add-event-btn {
+    background: var(--accent-purple);
+    color: white;
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.add-event-btn:hover {
+    transform: scale(1.1);
+}
+
+.events-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.event-card {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+    transition: transform 0.2s;
+    border-left: 4px solid transparent;
+}
+
+.event-card:hover {
+    transform: translateX(-5px);
+}
+
+.event-card.active-event {
+    border-left-color: var(--accent-purple);
+}
+
+.event-date {
+    background: var(--bg-light);
+    padding: 10px;
+    border-radius: 15px;
+    text-align: center;
+    min-width: 55px;
+}
+
+.event-date span {
+    font-size: 11px;
+    color: var(--text-muted);
+    display: block;
+    text-transform: uppercase;
+}
+
+.event-date h4 {
+    font-size: 18px;
+    color: var(--accent-dark);
+    line-height: 1.2;
+}
+
+.event-details {
+    flex: 1;
+}
+
+.event-details h4 {
+    font-size: 15px;
+    color: var(--text-main);
+    margin-bottom: 3px;
+}
+
+.event-details p {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.event-weather {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    color: var(--text-muted);
+}
+
+.event-weather i {
+    font-size: 18px;
+}
+
+.event-weather span {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* =========================================
+   SETTINGS PAGE STYLES
+   ========================================= */
+.settings-wrapper {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.settings-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    min-width: 0;
+}
+
+.settings-col {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    min-width: 0;
+}
+
+.settings-card {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+}
+
+.settings-card h3 {
+    font-size: 18px;
+    color: var(--text-main);
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #f0f0f0;
+    padding-bottom: 15px;
+}
+
+/* Profile Form */
+.profile-edit-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.edit-avatar {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.settings-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.form-group input {
+    background-color: var(--element-bg);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    padding: 12px 15px;
+    border-radius: 12px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s, background-color 0.3s;
+}
+
+.form-group input:focus {
+    border-color: var(--accent-purple);
+}
+
+/* Preferences & Notifications Items */
+.pref-item, .toggle-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 15px;
+}
+
+.pref-item > div:first-child, .toggle-item > div:first-child {
+    flex: 1; 
+}
+
+.pref-item:last-child, .toggle-item:last-child {
+    margin-bottom: 0;
+}
+
+.pref-item h4, .toggle-item h4 {
+    font-size: 15px;
+    color: var(--text-main);
+    font-weight: 500;
+}
+
+.pref-item p, .toggle-item p {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 3px;
+}
+
+/* Custom Radio Group (Pill shape) */
+.radio-group {
+    display: flex;
+    background: var(--element-bg);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.radio-group input[type="radio"] {
+    display: none;
+}
+
+.form-group input {
+    background: transparent;
+    padding: 12px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    font-size: 14px;
+    outline: none;
+    color: var(--text-main);
+    transition: border-color 0.3s;
+}
+
+.radio-group label {
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.radio-group input[type="radio"]:checked + label {
+    background: var(--accent-purple);
+    color: white;
+}
+
+/* Custom Toggle Switch */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 46px;
+    height: 24px;
+}
+
+.switch input { 
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #cbd5e1;
+    transition: .4s;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .4s;
+}
+
+input:checked + .slider {
+    background-color: var(--accent-purple);
+}
+
+input:checked + .slider:before {
+    transform: translateX(22px);
+}
+
+.slider.round {
+    border-radius: 24px;
+}
+
+.slider.round:before {
+    border-radius: 50%;
+}
+
+/* Buttons */
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--accent-purple);
+    color: var(--accent-purple);
+    padding: 8px 15px;
+    border-radius: 10px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-outline:hover {
+    background: var(--accent-purple);
+    color: white;
+}
+
+.settings-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+}
+
+.btn-primary {
+    background: var(--sidebar-bg);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 4px 15px rgba(30, 27, 75, 0.2);
+}
+
+.btn-primary:hover {
+    background: var(--accent-purple);
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   RESPONSIVE MEDIA QUERIES
+   ========================================= */
+
+/* Tablet & Smaller Desktops */
+@media (max-width: 1024px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .calendar-wrapper {
+        flex-direction: column; /* Kalender di atas, Event di bawah */
+    }
+    
+    .calendar-main, .calendar-sidebar {
+        width: 100%;
+    }
+
+    .settings-grid {
+        grid-template-columns: 1fr; /* Mengubah 2 kolom menjadi 1 kolom (atas-bawah) */
+    }
+}
+
+/* Tablets (Portrait) & Large Phones */
+@media (max-width: 768px) { 
+    .mobile-menu-btn {
+        display: block;
+    }
+    
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+
+    .sidebar.active {
+        transform: translateX(0);
+    }
+
+    .sidebar-overlay.active {
+        display: block;
+        opacity: 1;
+    }
+
+    /* Reset margin & width saat sidebar hilang */
+    .main-content {
+        margin-left: 0; 
+        width: 100%;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    /* Header melebar 100% */
+    .header {
+        left: 0; 
+        width: 100%;
+        padding: 0 20px;
+    }
+
+    .hero-section {
+        flex-direction: column;
+    }
+    
+    .weather-card, .add-city-card {
+        width: 100%;
+    }
+
+    .add-city-card {
+        min-height: 100px;
+    }
+
+    .highlights-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile Phones */
+@media (max-width: 480px) {
+    .header {
+        height: auto; 
+        padding-top: 15px;
+        padding-bottom: 15px;
+        /* Ubah menjadi baris yang bisa turun (wrap) ke bawah */
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    /* "Bongkar" sementara pembungkus .header-left agar isinya (hamburger & search) bisa diatur posisinya secara terpisah */
+    .header-left {
+        display: contents;
+    }
+
+    /* 1. Hamburger Menu diletakkan di urutan pertama (Kiri Atas) */
+    .mobile-menu-btn {
+        order: 1;
+    }
+
+    /* 2. User Profile diletakkan di urutan kedua (Kanan Atas) */
+    .user-profile {
+        order: 2;
+        width: auto;
+        justify-content: flex-end;
+    }
+
+    /* 3. Search Bar diletakkan di urutan ketiga (Pindah ke bawah, memenuhi lebar layar) */
+    .search-bar {
+        order: 3;
+        width: 100%;
+        max-width: 100%;
+        margin-top: 15px;
+    }
+
+    /* Penyesuaian agar konten tidak tertutup header yang meninggi karena search bar turun */
+    .main-content {
+         padding-top: 140px; 
+    }
+
+    .highlights-grid {
+        grid-template-columns: 1fr; /* Jadi 1 kolom di HP */
+    }
+
+    .weather-info {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .date-time {
+        text-align: left;
+    }
+    
+    .f-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    } 
+
+    .welcome-banner {
+        flex-direction: column;
+        text-align: left;
+        align-items: flex-start;
+        gap: 15px;
+        padding: 20px;
+    }
+    
+    .banner-text h2 {
+        font-size: 22px;
+    }
+
+    .daily-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .daily-item .d-day {
+        font-size: 16px;
+        color: var(--accent-purple);
+    }
+
+    .daily-item .d-desc, .daily-item .d-temp {
+        width: 100%;
+        justify-content: flex-start;
+        text-align: left;
+    }
+
+    .calendar-main {
+        padding: 20px 10px; /* Kurangi padding kiri-kanan agar grid muat di layar */
+    }
+
+    .cal-header h2 {
+        font-size: 16px; /* Perkecil ukuran teks bulan */
+        text-align: center;
+    }
+
+    .cal-nav-btn {
+        width: 30px;
+        height: 30px;
+        font-size: 14px;
+    }
+
+    .cal-grid {
+        gap: 2px; /* Kurangi jarak antar kotak agar tidak mendorong kolom ke luar card */
+    }
+
+    .cal-weekday {
+        font-size: 11px;
+        margin-bottom: 5px;
+    }
+
+    .cal-day {
+        font-size: 13px;
+        aspect-ratio: auto; /* Matikan rasio 1:1 yang memaksa kotak membesar */
+        height: 35px; /* Gunakan tinggi tetap (fixed) untuk di HP */
+    }
+
+    /* Perbaikan agar titik ungu tidak menimpa angka */
+    .event-dot {
+        width: 4px;
+        height: 4px;
+        bottom: 2px; /* Turunkan titik ke ujung paling bawah */
+    }
+}
