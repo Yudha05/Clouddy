@@ -731,6 +731,7 @@ h2, h3, h4, p {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
+    color: var(--bg-light);
 }
 
 .loc-top h4 {
@@ -738,11 +739,13 @@ h2, h3, h4, p {
     font-weight: 600;
     margin-bottom: 3px;
     text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+    color: var(--bg-light);
 }
 
 .loc-top p {
     font-size: 12px;
     opacity: 0.9;
+    color: var(--bg-light);
 }
 
 .loc-temp {
