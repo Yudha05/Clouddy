@@ -2,6 +2,7 @@
     --sidebar-width: 250px;
     --sidebar-bg: #1e1b4b;
     --card-bg: #ffffff;
+    --text-card: #ffffff;
     --text-main: #333333;
     --text-muted: #888888;
     --accent-purple: #9b99f3;
@@ -17,6 +18,7 @@
     --sidebar-bg: #111029;
     --card-bg: #1a1841; /* Warna kartu yang lebih gelap untuk kontras */
     --text-main: #ffffff;
+    --text-card: #ffffff;
     --text-muted: #a0a0b5;
     --accent-purple: #7a77d1;
     --accent-dark: #ffffff;
@@ -247,6 +249,10 @@ h2, h3, h4, p {
 .date-time {
     text-align: right;
     font-size: 14px;
+}
+
+.date-time p {
+    color: rgba(255,255,255,0.8);
 }
 
 .add-city-card {
@@ -510,7 +516,7 @@ h2, h3, h4, p {
 
 .city-temp h2 {
     font-size: 24px;
-    color: var(--sidebar-bg);
+    color: var(--text-main);
 }
 
 .city-temp i {
@@ -731,7 +737,6 @@ h2, h3, h4, p {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    color: var(--bg-light);
 }
 
 .loc-top h4 {
@@ -739,13 +744,13 @@ h2, h3, h4, p {
     font-weight: 600;
     margin-bottom: 3px;
     text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
-    color: var(--bg-light);
+    color: var(--text-card);
 }
 
 .loc-top p {
     font-size: 12px;
     opacity: 0.9;
-    color: var(--bg-light);
+    color: var(--text-card);
 }
 
 .loc-temp {
@@ -763,6 +768,7 @@ h2, h3, h4, p {
 .loc-desc {
     font-size: 14px;
     font-weight: 500;
+    color: var(--text-card);
 }
 .loc-desc i {
     margin-right: 5px;
@@ -771,6 +777,7 @@ h2, h3, h4, p {
 .loc-hl {
     font-size: 12px;
     opacity: 0.9;
+    color: var(--text-card);    
 }
 
 /* Tombol Hapus Lokasi */
@@ -888,7 +895,7 @@ h2, h3, h4, p {
 }
 
 .cal-day.current-day {
-    background-color: var(--sidebar-bg);
+    background-color: var(--accent-purple);
     color: white;
     box-shadow: 0 4px 10px rgba(30, 27, 75, 0.3);
 }
@@ -1241,7 +1248,7 @@ input:checked + .slider:before {
 }
 
 .btn-primary {
-    background: var(--sidebar-bg);
+    background: var(--accent-purple);
     color: white;
     border: none;
     padding: 12px 30px;
@@ -1462,4 +1469,86 @@ input:checked + .slider:before {
         height: 4px;
         bottom: 2px; /* Turunkan titik ke ujung paling bawah */
     }
+}
+
+
+/* =========================================
+   WEATHER FEATURE (Jakarta card, favorites, add-location)
+   ========================================= */
+.jakarta-card {
+    background: linear-gradient(135deg, var(--accent-purple), #5b57c9);
+    color: #fff;
+    border-radius: 25px;
+    padding: 25px 35px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transition: opacity 0.3s;
+}
+.jakarta-card.loading { opacity: 0.6; }
+
+.jw-main { display: flex; align-items: center; gap: 20px; }
+.jw-main > i { font-size: 56px; color: #fde047; }
+.jw-main h1 { font-size: 52px; line-height: 1; font-weight: 600; }
+.jw-main p { font-size: 14px; opacity: 0.95; margin-top: 4px; }
+.jw-main .jw-sub { font-size: 12px; opacity: 0.8; }
+
+.jw-stats { display: flex; flex-wrap: wrap; gap: 12px 30px; }
+.jw-stats div { display: flex; flex-direction: column; gap: 3px; }
+.jw-stats span { font-size: 12px; opacity: 0.8; }
+.jw-stats strong { font-size: 16px; font-weight: 600; }
+
+.jw-updated { width: 100%; font-size: 11px; opacity: 0.7; }
+.jw-error {
+    display: none;
+    width: 100%;
+    background: rgba(255, 59, 48, 0.25);
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+.empty-note {
+    color: var(--text-muted);
+    font-size: 13px;
+    grid-column: 1 / -1;
+}
+
+/* Panel tambah lokasi */
+.add-loc-panel {
+    display: none;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+.add-loc-panel.open { display: block; }
+.add-loc-panel .search-bar { width: 100%; max-width: none; }
+.search-results { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.search-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--element-bg);
+    color: var(--text-main);
+    border: none;
+    border-radius: 12px;
+    padding: 12px 15px;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.2s;
+}
+.search-item:hover { background: var(--accent-purple); color: #fff; }
+.search-item small { color: var(--text-muted); margin-left: 6px; }
+.search-item:hover small { color: #fff; }
+
+@media (max-width: 768px) {
+    .jakarta-card { padding: 20px; }
+    .jw-main h1 { font-size: 42px; }
 }

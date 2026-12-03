@@ -1,0 +1,50 @@
+[
+    {
+        "name": "Seoul",
+        "country": "KR",
+        "lat": 37.566,
+        "lon": 126.9784
+    },
+    {
+        "name": "Jawa",
+        "country": "ID",
+        "lat": -8.562,
+        "lon": 120.6371
+    },
+    {
+        "name": "Banten",
+        "country": "ID",
+        "lat": -6.0307,
+        "lon": 106.164
+    },
+    {
+        "name": "Nusa",
+        "country": "ID",
+        "lat": -6.10833,
+        "lon": 106.34333
+    },
+    {
+        "name": "England",
+        "country": "US",
+        "lat": 34.54426,
+        "lon": -91.96903
+    },
+    {
+        "name": "\u00c1frica",
+        "country": "MX",
+        "lat": 20.13869,
+        "lon": -97.76789
+    },
+    {
+        "name": "United States",
+        "country": "US",
+        "lat": 39.76,
+        "lon": -98.5
+    },
+    {
+        "name": "Bukittinggi",
+        "country": "ID",
+        "lat": -0.30907,
+        "lon": 100.37055
+    }
+]

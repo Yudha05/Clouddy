@@ -65,48 +65,39 @@
                     </div>
                 </div>
 
+                <!-- Cuaca Jakarta Hari Ini (JS fetch API) -->
+                <div class="section-header">
+                    <h3>Jakarta Today</h3>
+                    <a href="#" class="view-all" id="jakartaRefresh"><i class="fa-solid fa-rotate"></i> Refresh</a>
+                </div>
+                <div class="jakarta-card" id="jakartaWeather">
+                    <div class="jw-main">
+                        <i id="jwIcon" class="fa-solid fa-cloud-sun"></i>
+                        <div>
+                            <h1 id="jwTemp">--°</h1>
+                            <p id="jwDesc">Loading...</p>
+                            <p class="jw-sub" id="jwHL">H: --° L: --°</p>
+                        </div>
+                    </div>
+                    <div class="jw-stats">
+                        <div><span>Feels like</span><strong id="jwFeels">--</strong></div>
+                        <div><span>Humidity</span><strong id="jwHumidity">--</strong></div>
+                        <div><span>Wind</span><strong id="jwWind">--</strong></div>
+                        <div><span>UV Index</span><strong id="jwUV">--</strong></div>
+                        <div><span>Visibility</span><strong id="jwVis">--</strong></div>
+                    </div>
+                    <p class="jw-updated" id="jwUpdated"></p>
+                    <p class="jw-error" id="jwError"></p>
+                </div>
+
                 <!-- Favorite Locations Section -->
                 <div class="section-header">
                     <h3>Favorite Locations</h3>
                     <a href="#" class="view-all">View All</a>
                 </div>
                 
-                <div class="cities-grid">
-                    <!-- City Card 1 -->
-                    <div class="city-card">
-                        <div class="city-info">
-                            <h4>Jakarta, ID</h4>
-                            <p>Partly Cloudy</p>
-                        </div>
-                        <div class="city-temp">
-                            <h2>32°</h2>
-                            <i class="fa-solid fa-cloud-sun"></i>
-                        </div>
-                    </div>
-
-                    <!-- City Card 2 -->
-                    <div class="city-card">
-                        <div class="city-info">
-                            <h4>Tokyo, JP</h4>
-                            <p>Clear Sky</p>
-                        </div>
-                        <div class="city-temp">
-                            <h2>18°</h2>
-                            <i class="fa-solid fa-sun"></i>
-                        </div>
-                    </div>
-
-                    <!-- City Card 3 -->
-                    <div class="city-card">
-                        <div class="city-info">
-                            <h4>London, UK</h4>
-                            <p>Rainy</p>
-                        </div>
-                        <div class="city-temp">
-                            <h2>11°</h2>
-                            <i class="fa-solid fa-cloud-rain"></i>
-                        </div>
-                    </div>
+                <div class="cities-grid" id="favCities">
+                    <p class="empty-note">Loading...</p>
                 </div>
 
                 <!-- Quick Widgets Section -->
