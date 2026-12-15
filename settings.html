@@ -57,10 +57,6 @@
                         </button>
                         <div class="notif-dropdown" id="notifDropdown"></div>
                     </div>
-                    <a href="settings.html" class="icon-btn" aria-label="Account settings"><i class="fa-regular fa-user"></i></a>
-                    <a href="settings.html" class="avatar-link" title="Profile Settings">
-                        <img src="https://ui-avatars.com/api/?name=Yudha+Alif&background=9b99f3&color=fff" alt="Profile" class="avatar" id="headerAvatar">
-                    </a>
                 </div>
             </header>
 
@@ -68,48 +64,13 @@
             <div class="settings-wrapper" id="settingsPage">
 
                 <div class="location-title" style="margin-bottom: 25px;">
-                    <p class="subtitle">Manage your account &amp; preferences</p>
+                    <p class="subtitle">Manage your app preferences</p>
                     <h2>Settings</h2>
                 </div>
 
                 <div class="settings-grid">
 
                     <!-- Left Column -->
-                    <div class="settings-col">
-
-                        <!-- Profile Card -->
-                        <div class="settings-card" data-setting-group="profile account name email location photo">
-                            <h3><i class="fa-regular fa-user"></i> Edit Profile</h3>
-
-                            <div class="profile-edit-header">
-                                <img src="https://ui-avatars.com/api/?name=Yudha+Alif&background=9b99f3&color=fff" alt="Profile" class="edit-avatar" id="editAvatar">
-                                <div class="avatar-actions">
-                                    <input type="file" id="avatarUpload" accept="image/*" hidden>
-                                    <button type="button" class="btn-outline" id="changePhotoBtn">Change Photo</button>
-                                    <button type="button" class="btn-outline btn-sm" id="resetPhotoBtn">Reset</button>
-                                </div>
-                            </div>
-
-                            <form class="settings-form" id="profileForm">
-                                <div class="form-group">
-                                    <label for="profileName">Full Name</label>
-                                    <input type="text" id="profileName" value="Yudha Alif" placeholder="Enter your name" required>
-                                </div>
-                                <div class="form-group">
-                                    <label for="profileEmail">Email Address</label>
-                                    <input type="email" id="profileEmail" value="yudha@example.com" placeholder="Enter your email" required>
-                                </div>
-                                <div class="form-group">
-                                    <label for="profileLocation">Default City</label>
-                                    <input type="text" id="profileLocation" value="Jakarta, Indonesia" placeholder="Your default location">
-                                    <small class="form-hint">Used to resolve your default weather city when saving.</small>
-                                </div>
-                            </form>
-                        </div>
-
-                    </div>
-
-                    <!-- Right Column -->
                     <div class="settings-col">
 
                         <!-- Preferences Card -->
@@ -153,6 +114,11 @@
                                 </div>
                             </div>
                         </div>
+
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="settings-col">
 
                         <!-- Notifications Card -->
                         <div class="settings-card" data-setting-group="notifications alerts daily weather summary severe rain predictions">

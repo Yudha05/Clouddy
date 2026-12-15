@@ -2,10 +2,6 @@ document.addEventListener('DOMContentLoaded', function () {
     const FAV_API = 'api_favorites.php';
     const DEFAULT_CITY = { name: 'Jakarta', country: 'ID', lat: -6.2088, lon: 106.8456 };
     const DEFAULT_SETTINGS = {
-        name: 'Yudha Alif',
-        email: 'yudha@example.com',
-        location: 'Jakarta, Indonesia',
-        avatar: '',
         unit: 'C',
         timeFormat: '12h',
         notifDaily: true,
@@ -121,19 +117,8 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // -----------------------------------------
-    // Profile & Theme Sync
+    // Theme Sync
     // -----------------------------------------
-    function getAvatarUrl(settings) {
-        if (settings.avatar) return settings.avatar;
-        return 'https://ui-avatars.com/api/?name=' + encodeURIComponent(settings.name || 'User') + '&background=9b99f3&color=fff';
-    }
-
-    function syncHeaderProfile() {
-        const s = getSettings();
-        const avatar = document.getElementById('headerAvatar');
-        if (avatar) avatar.src = getAvatarUrl(s);
-    }
-    syncHeaderProfile();
 
     const themeToggle = document.getElementById('themeToggle');
     const currentTheme = localStorage.getItem('theme');
@@ -552,8 +537,6 @@ document.addEventListener('DOMContentLoaded', function () {
     const jakartaCard = document.getElementById('jakartaWeather');
     if (jakartaCard) {
         function updateGreeting(currentWeather) {
-            const s = getSettings();
-            const firstName = (s.name || 'Yudha').trim().split(/\s+/)[0];
             const hour = new Date().getHours();
             let part = 'Good Evening';
             if (hour < 12) part = 'Good Morning';
@@ -562,7 +545,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const titleEl = document.getElementById('greetingTitle');
             const subEl = document.getElementById('greetingSubtitle');
             const iconEl = document.getElementById('bannerIcon');
-            if (titleEl) titleEl.textContent = part + ', ' + firstName + '!';
+            if (titleEl) titleEl.textContent = part + '!';
             if (currentWeather && subEl && iconEl) {
                 const [label, icon] = weatherInfo(currentWeather.weather_code, currentWeather.is_day);
                 const active = getActiveCity();
@@ -1359,13 +1342,6 @@ document.addEventListener('DOMContentLoaded', function () {
     // -----------------------------------------
     const settingsPage = document.getElementById('settingsPage');
     if (settingsPage) {
-        const nameInput = document.getElementById('profileName');
-        const emailInput = document.getElementById('profileEmail');
-        const locInput = document.getElementById('profileLocation');
-        const editAvatar = document.getElementById('editAvatar');
-        const avatarUpload = document.getElementById('avatarUpload');
-        const changePhotoBtn = document.getElementById('changePhotoBtn');
-        const resetPhotoBtn = document.getElementById('resetPhotoBtn');
         const notifDaily = document.getElementById('notifDaily');
         const notifSevere = document.getElementById('notifSevere');
         const notifRain = document.getElementById('notifRain');
@@ -1373,15 +1349,8 @@ document.addEventListener('DOMContentLoaded', function () {
         const resetBtn = document.getElementById('resetSettingsBtn');
         const searchSettingsInput = document.getElementById('settingsSearchInput');
 
-        let pendingAvatar = null;
-
         function populateSettingsForm() {
             const s = getSettings();
-            nameInput.value = s.name;
-            emailInput.value = s.email;
-            locInput.value = s.location;
-            pendingAvatar = s.avatar || '';
-            editAvatar.src = getAvatarUrl(s);
 
             const unitRadio = document.querySelector('input[name="temp"][value="' + s.unit + '"]');
             if (unitRadio) unitRadio.checked = true;
@@ -1394,37 +1363,10 @@ document.addEventListener('DOMContentLoaded', function () {
             notifRain.checked = Boolean(s.notifRain);
         }
 
-        changePhotoBtn.addEventListener('click', () => avatarUpload.click());
-
-        avatarUpload.addEventListener('change', function () {
-            const file = avatarUpload.files?.[0];
-            if (!file) return;
-            if (file.size > 1024 * 1024) {
-                showToast('Ukuran foto maksimal 1 MB', 'error');
-                return;
-            }
-            const reader = new FileReader();
-            reader.onload = function (ev) {
-                pendingAvatar = ev.target.result;
-                editAvatar.src = pendingAvatar;
-            };
-            reader.readAsDataURL(file);
-        });
-
-        resetPhotoBtn.addEventListener('click', () => {
-            pendingAvatar = '';
-            const tempS = Object.assign({}, getSettings(), { name: nameInput.value, avatar: '' });
-            editAvatar.src = getAvatarUrl(tempS);
-        });
-
-        saveBtn.addEventListener('click', async function () {
+        saveBtn.addEventListener('click', function () {
             const selectedUnit = document.querySelector('input[name="temp"]:checked')?.value || 'C';
             const selectedTime = document.querySelector('input[name="time"]:checked')?.value || '12h';
             const next = {
-                name: nameInput.value.trim() || DEFAULT_SETTINGS.name,
-                email: emailInput.value.trim() || DEFAULT_SETTINGS.email,
-                location: locInput.value.trim() || DEFAULT_SETTINGS.location,
-                avatar: pendingAvatar || '',
                 unit: selectedUnit,
                 timeFormat: selectedTime,
                 notifDaily: notifDaily.checked,
@@ -1433,25 +1375,6 @@ document.addEventListener('DOMContentLoaded', function () {
             };
 
             saveSettings(next);
-            editAvatar.src = getAvatarUrl(next);
-            syncHeaderProfile();
-
-            // Resolve Default City to active city if provided
-            const cityQuery = next.location.split(',')[0].trim();
-            if (cityQuery.length >= 2) {
-                try {
-                    const results = await searchGeocoding(cityQuery);
-                    if (results.length) {
-                        setActiveCity({
-                            name: results[0].name,
-                            country: results[0].country_code || '',
-                            lat: results[0].latitude,
-                            lon: results[0].longitude
-                        });
-                    }
-                } catch (e) { /* keep existing active city if offline */ }
-            }
-
             showToast('Pengaturan berhasil disimpan!');
         });
 
@@ -1461,7 +1384,6 @@ document.addEventListener('DOMContentLoaded', function () {
             document.documentElement.removeAttribute('data-theme');
             if (themeToggle) themeToggle.checked = false;
             populateSettingsForm();
-            syncHeaderProfile();
             showToast('Pengaturan dikembalikan ke default');
         });
 
