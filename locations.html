@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Weather Dashboard - Locations</title>
+    <title>Clouddy - Locations</title>
+    <script>(function(){if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');})();</script>
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
@@ -19,7 +20,10 @@
     <div class="dashboard-container">
         <!-- Sidebar -->
         <aside class="sidebar" id="sidebar">
-            <div class="logo"></div>
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-cloud-sun"></i>
+                <span>Clouddy</span>
+            </a>
             <nav class="nav-menu">
                 <a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i> Home</a>
                 <a href="forecast.html" class="nav-item"><i class="fa-solid fa-compass"></i> Forecast</a>
@@ -35,30 +39,41 @@
             <!-- Header -->
             <header class="header">
                 <div class="header-left">
-                    <div class="mobile-menu-btn" id="menuBtn">
+                    <button type="button" class="mobile-menu-btn" id="menuBtn" aria-label="Toggle menu">
                         <i class="fa-solid fa-bars"></i>
-                    </div>
-                    <div class="search-bar">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                        <input type="text" placeholder="Search new location...">
+                    </button>
+                    <div class="search-bar-wrap">
+                        <div class="search-bar">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="globalSearchInput" placeholder="Search new location..." autocomplete="off">
+                        </div>
+                        <div class="header-search-dropdown" id="globalSearchResults"></div>
                     </div>
                 </div>
                 <div class="user-profile">
-                    <i class="fa-regular fa-bell"></i>
-                    <i class="fa-regular fa-user"></i>
-                    <img src="https://ui-avatars.com/api/?name=User&background=random" alt="Profile" class="avatar">
+                    <div class="notif-wrap">
+                        <button type="button" class="icon-btn" id="notifBtn" aria-label="Notifications">
+                            <i class="fa-regular fa-bell"></i>
+                            <span class="notif-dot" id="notifDot"></span>
+                        </button>
+                        <div class="notif-dropdown" id="notifDropdown"></div>
+                    </div>
+                    <a href="settings.html" class="icon-btn" aria-label="Account settings"><i class="fa-regular fa-user"></i></a>
+                    <a href="settings.html" class="avatar-link" title="Profile Settings">
+                        <img src="https://ui-avatars.com/api/?name=Yudha+Alif&background=9b99f3&color=fff" alt="Profile" class="avatar" id="headerAvatar">
+                    </a>
                 </div>
             </header>
 
             <!-- Locations Content -->
             <div class="locations-wrapper">
-                
+
                 <div class="loc-header">
                     <div class="location-title">
-                        <p class="subtitle">Manage</p>
+                        <p class="subtitle">Manage &bull; Click a card to view forecast</p>
                         <h2>Saved Locations</h2>
                     </div>
-                    <button class="add-loc-btn" id="addLocBtn"><i class="fa-solid fa-plus"></i> Add Location</button>
+                    <button type="button" class="add-loc-btn" id="addLocBtn"><i class="fa-solid fa-plus"></i> Add Location</button>
                 </div>
 
                 <!-- Panel cari & tambah kota -->

@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Weather Dashboard - Home</title>
+    <title>Clouddy - Home</title>
+    <script>(function(){if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');})();</script>
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
@@ -19,10 +20,12 @@
     <div class="dashboard-container">
         <!-- Sidebar -->
         <aside class="sidebar" id="sidebar">
-            <div class="logo"></div>
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-cloud-sun"></i>
+                <span>Clouddy</span>
+            </a>
             <nav class="nav-menu">
-                <!-- Class "active" dipindah ke Home -->
-                <a href="#" class="nav-item active"><i class="fa-solid fa-house"></i> Home</a>
+                <a href="index.html" class="nav-item active"><i class="fa-solid fa-house"></i> Home</a>
                 <a href="forecast.html" class="nav-item"><i class="fa-solid fa-compass"></i> Forecast</a>
                 <a href="locations.html" class="nav-item"><i class="fa-solid fa-location-dot"></i> Locations</a>
                 <a href="analytics.html" class="nav-item"><i class="fa-solid fa-chart-pie"></i> Analytics</a>
@@ -33,42 +36,56 @@
 
         <!-- Main Content -->
         <main class="main-content">
-            <!-- Header (Sama seperti Analytics) -->
+            <!-- Header -->
             <header class="header">
                 <div class="header-left">
-                    <div class="mobile-menu-btn" id="menuBtn">
+                    <button type="button" class="mobile-menu-btn" id="menuBtn" aria-label="Toggle menu">
                         <i class="fa-solid fa-bars"></i>
-                    </div>
-                    <div class="search-bar">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                        <input type="text" placeholder="Search city...">
+                    </button>
+                    <div class="search-bar-wrap">
+                        <div class="search-bar">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="globalSearchInput" placeholder="Search city..." autocomplete="off">
+                        </div>
+                        <div class="header-search-dropdown" id="globalSearchResults"></div>
                     </div>
                 </div>
                 <div class="user-profile">
-                    <i class="fa-regular fa-bell"></i>
-                    <i class="fa-regular fa-user"></i>
-                    <img src="https://ui-avatars.com/api/?name=User&background=random" alt="Profile" class="avatar">
+                    <div class="notif-wrap">
+                        <button type="button" class="icon-btn" id="notifBtn" aria-label="Notifications">
+                            <i class="fa-regular fa-bell"></i>
+                            <span class="notif-dot" id="notifDot"></span>
+                        </button>
+                        <div class="notif-dropdown" id="notifDropdown"></div>
+                    </div>
+                    <a href="settings.html" class="icon-btn" aria-label="Account settings"><i class="fa-regular fa-user"></i></a>
+                    <a href="settings.html" class="avatar-link" title="Profile Settings">
+                        <img src="https://ui-avatars.com/api/?name=Yudha+Alif&background=9b99f3&color=fff" alt="Profile" class="avatar" id="headerAvatar">
+                    </a>
                 </div>
             </header>
 
             <!-- Home Content -->
             <div class="home-wrapper">
-                
+
                 <!-- Welcome Banner -->
                 <div class="welcome-banner">
                     <div class="banner-text">
-                        <h2>Good Morning, Yudha!</h2>
-                        <p>Explore the global weather today and plan your activities.</p>
+                        <h2 id="greetingTitle">Good Morning, Yudha!</h2>
+                        <p id="greetingSubtitle">Explore the global weather today and plan your activities.</p>
                     </div>
                     <div class="banner-icon">
-                        <i class="fa-solid fa-sun" style="color: #fde047; font-size: 60px;"></i>
+                        <i id="bannerIcon" class="fa-solid fa-sun"></i>
                     </div>
                 </div>
 
-                <!-- Cuaca Jakarta Hari Ini (JS fetch API) -->
+                <!-- Cuaca Kota Utama Hari Ini (JS fetch API) -->
                 <div class="section-header">
-                    <h3>Jakarta Today</h3>
-                    <a href="#" class="view-all" id="jakartaRefresh"><i class="fa-solid fa-rotate"></i> Refresh</a>
+                    <h3 id="featuredCityTitle">Jakarta Today</h3>
+                    <div class="section-actions">
+                        <a href="forecast.html" class="view-all" id="featuredForecastLink">7-Day Forecast <i class="fa-solid fa-arrow-right"></i></a>
+                        <button type="button" class="view-all btn-link" id="jakartaRefresh"><i class="fa-solid fa-rotate"></i> Refresh</button>
+                    </div>
                 </div>
                 <div class="jakarta-card" id="jakartaWeather">
                     <div class="jw-main">
@@ -93,33 +110,33 @@
                 <!-- Favorite Locations Section -->
                 <div class="section-header">
                     <h3>Favorite Locations</h3>
-                    <a href="#" class="view-all">View All</a>
+                    <a href="locations.html" class="view-all">View All <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
-                
+
                 <div class="cities-grid" id="favCities">
                     <p class="empty-note">Loading...</p>
                 </div>
 
                 <!-- Quick Widgets Section -->
-                <div class="section-header" style="margin-top: 30px;">
+                <div class="section-header" style="margin-top: 20px;">
                     <h3>Quick Overview</h3>
                 </div>
                 <div class="highlights-grid">
                     <div class="h-card">
-                        <p class="h-title">Air Quality (AQI)</p>
-                        <p class="h-value" style="color: #22c55e;">42 - Good</p>
+                        <p class="h-title">Air Quality (US AQI)</p>
+                        <p class="h-value" id="aqiValue">Loading...</p>
                     </div>
                     <div class="h-card">
                         <p class="h-title">UV Index</p>
-                        <p class="h-value">6 - High</p>
+                        <p class="h-value" id="uvValue">--</p>
                     </div>
                     <div class="h-card">
                         <p class="h-title">Visibility</p>
-                        <p class="h-value">10 km</p>
+                        <p class="h-value" id="visValue">--</p>
                     </div>
                     <div class="h-card">
                         <p class="h-title">Moon Phase</p>
-                        <p class="h-value"><i class="fa-solid fa-moon"></i> Waning Crescent</p>
+                        <p class="h-value" id="moonValue">--</p>
                     </div>
                 </div>
 

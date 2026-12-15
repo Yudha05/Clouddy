@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Weather Dashboard - Settings</title>
+    <title>Clouddy - Settings</title>
+    <script>(function(){if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');})();</script>
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
@@ -19,7 +20,10 @@
     <div class="dashboard-container">
         <!-- Sidebar -->
         <aside class="sidebar" id="sidebar">
-            <div class="logo"></div>
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-cloud-sun"></i>
+                <span>Clouddy</span>
+            </a>
             <nav class="nav-menu">
                 <a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i> Home</a>
                 <a href="forecast.html" class="nav-item"><i class="fa-solid fa-compass"></i> Forecast</a>
@@ -35,55 +39,70 @@
             <!-- Header -->
             <header class="header">
                 <div class="header-left">
-                    <div class="mobile-menu-btn" id="menuBtn">
+                    <button type="button" class="mobile-menu-btn" id="menuBtn" aria-label="Toggle menu">
                         <i class="fa-solid fa-bars"></i>
-                    </div>
-                    <div class="search-bar">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                        <input type="text" placeholder="Search settings...">
+                    </button>
+                    <div class="search-bar-wrap">
+                        <div class="search-bar">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="settingsSearchInput" placeholder="Search settings..." autocomplete="off">
+                        </div>
                     </div>
                 </div>
                 <div class="user-profile">
-                    <i class="fa-regular fa-bell"></i>
-                    <i class="fa-regular fa-user"></i>
-                    <img src="https://ui-avatars.com/api/?name=User&background=random" alt="Profile" class="avatar">
+                    <div class="notif-wrap">
+                        <button type="button" class="icon-btn" id="notifBtn" aria-label="Notifications">
+                            <i class="fa-regular fa-bell"></i>
+                            <span class="notif-dot" id="notifDot"></span>
+                        </button>
+                        <div class="notif-dropdown" id="notifDropdown"></div>
+                    </div>
+                    <a href="settings.html" class="icon-btn" aria-label="Account settings"><i class="fa-regular fa-user"></i></a>
+                    <a href="settings.html" class="avatar-link" title="Profile Settings">
+                        <img src="https://ui-avatars.com/api/?name=Yudha+Alif&background=9b99f3&color=fff" alt="Profile" class="avatar" id="headerAvatar">
+                    </a>
                 </div>
             </header>
 
             <!-- Settings Content -->
-            <div class="settings-wrapper">
-                
+            <div class="settings-wrapper" id="settingsPage">
+
                 <div class="location-title" style="margin-bottom: 25px;">
-                    <p class="subtitle">Manage your account</p>
+                    <p class="subtitle">Manage your account &amp; preferences</p>
                     <h2>Settings</h2>
                 </div>
 
                 <div class="settings-grid">
-                    
+
                     <!-- Left Column -->
                     <div class="settings-col">
-                        
+
                         <!-- Profile Card -->
-                        <div class="settings-card">
+                        <div class="settings-card" data-setting-group="profile account name email location photo">
                             <h3><i class="fa-regular fa-user"></i> Edit Profile</h3>
-                            
+
                             <div class="profile-edit-header">
-                                <img src="https://ui-avatars.com/api/?name=User&background=9b99f3&color=fff" alt="Profile" class="edit-avatar">
-                                <button class="btn-outline">Change Photo</button>
+                                <img src="https://ui-avatars.com/api/?name=Yudha+Alif&background=9b99f3&color=fff" alt="Profile" class="edit-avatar" id="editAvatar">
+                                <div class="avatar-actions">
+                                    <input type="file" id="avatarUpload" accept="image/*" hidden>
+                                    <button type="button" class="btn-outline" id="changePhotoBtn">Change Photo</button>
+                                    <button type="button" class="btn-outline btn-sm" id="resetPhotoBtn">Reset</button>
+                                </div>
                             </div>
 
-                            <form class="settings-form">
+                            <form class="settings-form" id="profileForm">
                                 <div class="form-group">
-                                    <label>Full Name</label>
-                                    <input type="text" value="Yudha Alif" placeholder="Enter your name">
+                                    <label for="profileName">Full Name</label>
+                                    <input type="text" id="profileName" value="Yudha Alif" placeholder="Enter your name" required>
                                 </div>
                                 <div class="form-group">
-                                    <label>Email Address</label>
-                                    <input type="email" value="yudha@example.com" placeholder="Enter your email">
+                                    <label for="profileEmail">Email Address</label>
+                                    <input type="email" id="profileEmail" value="yudha@example.com" placeholder="Enter your email" required>
                                 </div>
                                 <div class="form-group">
-                                    <label>Location</label>
-                                    <input type="text" value="Jakarta, Indonesia" placeholder="Your default location">
+                                    <label for="profileLocation">Default City</label>
+                                    <input type="text" id="profileLocation" value="Jakarta, Indonesia" placeholder="Your default location">
+                                    <small class="form-hint">Used to resolve your default weather city when saving.</small>
                                 </div>
                             </form>
                         </div>
@@ -92,11 +111,11 @@
 
                     <!-- Right Column -->
                     <div class="settings-col">
-                        
+
                         <!-- Preferences Card -->
-                        <div class="settings-card">
+                        <div class="settings-card" data-setting-group="preferences dark mode theme temperature unit celsius fahrenheit time format">
                             <h3><i class="fa-solid fa-sliders"></i> App Preferences</h3>
-                            
+
                             <div class="pref-item">
                                 <div>
                                     <h4>Dark Mode</h4>
@@ -114,9 +133,9 @@
                                     <p>Select Celsius or Fahrenheit</p>
                                 </div>
                                 <div class="radio-group">
-                                    <input type="radio" id="celsius" name="temp" checked>
+                                    <input type="radio" id="celsius" name="temp" value="C" checked>
                                     <label for="celsius">°C</label>
-                                    <input type="radio" id="fahrenheit" name="temp">
+                                    <input type="radio" id="fahrenheit" name="temp" value="F">
                                     <label for="fahrenheit">°F</label>
                                 </div>
                             </div>
@@ -127,25 +146,25 @@
                                     <p>12-hour or 24-hour clock</p>
                                 </div>
                                 <div class="radio-group">
-                                    <input type="radio" id="time12" name="time" checked>
+                                    <input type="radio" id="time12" name="time" value="12h" checked>
                                     <label for="time12">12h</label>
-                                    <input type="radio" id="time24" name="time">
+                                    <input type="radio" id="time24" name="time" value="24h">
                                     <label for="time24">24h</label>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Notifications Card -->
-                        <div class="settings-card">
+                        <div class="settings-card" data-setting-group="notifications alerts daily weather summary severe rain predictions">
                             <h3><i class="fa-regular fa-bell"></i> Notifications</h3>
-                            
+
                             <div class="toggle-item">
                                 <div>
                                     <h4>Daily Weather Summary</h4>
                                     <p>Get a morning notification</p>
                                 </div>
                                 <label class="switch">
-                                    <input type="checkbox" checked>
+                                    <input type="checkbox" id="notifDaily" checked>
                                     <span class="slider round"></span>
                                 </label>
                             </div>
@@ -156,18 +175,18 @@
                                     <p>Important alerts for your location</p>
                                 </div>
                                 <label class="switch">
-                                    <input type="checkbox" checked>
+                                    <input type="checkbox" id="notifSevere" checked>
                                     <span class="slider round"></span>
                                 </label>
                             </div>
-                            
+
                             <div class="toggle-item">
                                 <div>
                                     <h4>Rain Predictions</h4>
                                     <p>Notify me before it rains</p>
                                 </div>
                                 <label class="switch">
-                                    <input type="checkbox">
+                                    <input type="checkbox" id="notifRain">
                                     <span class="slider round"></span>
                                 </label>
                             </div>
@@ -175,7 +194,8 @@
 
                         <!-- Action Buttons -->
                         <div class="settings-actions">
-                            <button class="btn-primary">Save Changes</button>
+                            <button type="button" class="btn-outline" id="resetSettingsBtn">Reset Defaults</button>
+                            <button type="button" class="btn-primary" id="saveSettingsBtn">Save Changes</button>
                         </div>
 
                     </div>
